@@ -15,6 +15,23 @@ class MainWindow:
         self.root.minsize(260, 320)
         self.root.resizable(True, True)
 
+        self.menu_bar = tk.Menu(self.root)
+
+        self.game_menu = tk.Menu(self.menu_bar, tearoff=0)
+        self.game_menu.add_command(
+            label="Начать сначала",
+            command=self.start_game
+        )
+        self.game_menu.add_command(
+            label="Вернуться в меню",
+            command=self.return_to_menu
+        )
+
+        self.menu_bar.add_cascade(
+            label="Игра",
+            menu=self.game_menu
+        )
+
         self.menu = Menu(self.root, self)
 
         self.game_frame = tk.Frame(self.root)
@@ -111,6 +128,7 @@ class MainWindow:
 
     def start_game(self):
         self.menu.hide()
+        self.root.config(menu=self.menu_bar)
         self.restart_game()
         self.game_frame.pack(expand=True, fill="both")
 
@@ -186,7 +204,7 @@ class MainWindow:
                     disabledforeground="black"
                 )
 
-            self.status_label.config(text="Ход: X")
+            self.status_label.config(text="Ход игрока: X")
             self.buttons_frame.grid_remove()
 
         except Exception as error:
@@ -199,4 +217,5 @@ class MainWindow:
     def return_to_menu(self):
         self.game_frame.pack_forget()
         self.restart_game()
+        self.root.config(menu=tk.Menu(self.root))
         self.menu.show()
