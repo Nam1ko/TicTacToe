@@ -1,16 +1,27 @@
-# This is a sample Python script.
+import tkinter as tk
+from tkinter import messagebox
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+from presentation.main_window import MainWindow
 
+def main():
+    root = tk.Tk()
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+    try:
+        MainWindow(root)
+        root.mainloop()
 
+    except Exception as error:
+        messagebox.showerror(
+            "Ошибка приложения",
+            f"Произошла ошибка:\n{error}",
+            parent=root
+        )
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+    finally:
+        try:
+            root.destroy()
+        except tk.TclError:
+            pass
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if __name__ == "__main__":
+    main()

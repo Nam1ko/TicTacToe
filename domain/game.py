@@ -29,7 +29,7 @@ class TicTacToe:
 
         return True
 
-    def check_winner(self):
+    def get_winning_line(self):
         combinations = [
             (0, 1, 2),
             (3, 4, 5),
@@ -47,6 +47,9 @@ class TicTacToe:
                 and self.board[a] == self.board[b]
                 and self.board[b] == self.board[c]
             ):
-                return True
+                return a, b, c
 
-        return False
+        return None
+
+    def check_winner(self):
+        return self.get_winning_line() is not None

@@ -24,3 +24,6 @@ class GameService:
 
     def restart(self):
         self.game.reset()
+
+    def get_winning_line(self):
+        return self.game.get_winning_line()
