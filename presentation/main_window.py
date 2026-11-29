@@ -9,6 +9,7 @@ class MainWindow:
         self.root = root
         self.game_service = GameService()
         self.winning_line = None
+        self.game_menu_added = False
 
         self.root.title("Крестики-нолики")
         self.root.geometry("300x360")
@@ -27,10 +28,44 @@ class MainWindow:
             command=self.return_to_menu
         )
 
-        self.menu_bar.add_cascade(
-            label="Игра",
-            menu=self.game_menu
+        self.settings_menu = tk.Menu(self.menu_bar, tearoff=0)
+
+        self.window_size = tk.StringVar(value="300x360")
+
+        self.settings_menu.add_radiobutton(
+            label="300 × 360",
+            variable=self.window_size,
+            value="300x360",
+            command=lambda: self.change_window_size("300x360")
         )
+
+        self.settings_menu.add_radiobutton(
+            label="600 × 600",
+            variable=self.window_size,
+            value="600x600",
+            command=lambda: self.change_window_size("600x600")
+        )
+
+        self.settings_menu.add_radiobutton(
+            label="800 × 700",
+            variable=self.window_size,
+            value="800x700",
+            command=lambda: self.change_window_size("800x700")
+        )
+
+        self.settings_menu.add_radiobutton(
+            label="1024 × 768",
+            variable=self.window_size,
+            value="1024x768",
+            command=lambda: self.change_window_size("1024x768")
+        )
+
+        self.menu_bar.add_cascade(
+            label="Настройки",
+            menu=self.settings_menu
+        )
+
+        self.root.config(menu=self.menu_bar)
 
         self.menu = Menu(self.root, self)
 
@@ -126,9 +161,21 @@ class MainWindow:
 
         self.menu.show()
 
+    def change_window_size(self, size):
+        self.window_size.set(size)
+        self.root.geometry(size)
+
     def start_game(self):
         self.menu.hide()
-        self.root.config(menu=self.menu_bar)
+
+        if not self.game_menu_added:
+            self.menu_bar.insert_cascade(
+                0,
+                label="Игра",
+                menu=self.game_menu
+            )
+            self.game_menu_added = True
+
         self.restart_game()
         self.game_frame.pack(expand=True, fill="both")
 
@@ -204,7 +251,7 @@ class MainWindow:
                     disabledforeground="black"
                 )
 
-            self.status_label.config(text="Ход игрока: X")
+            self.status_label.config(text="Ход: X")
             self.buttons_frame.grid_remove()
 
         except Exception as error:
@@ -217,5 +264,9 @@ class MainWindow:
     def return_to_menu(self):
         self.game_frame.pack_forget()
         self.restart_game()
-        self.root.config(menu=tk.Menu(self.root))
+
+        if self.game_menu_added:
+            self.menu_bar.delete("Игра")
+            self.game_menu_added = False
+
         self.menu.show()
